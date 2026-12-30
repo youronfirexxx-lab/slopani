@@ -8,6 +8,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import org.joml.Matrix4f;
 
 /** Detects "item pulled out" events and applies the animation transform while rendering. */
 public final class AnimationController {
@@ -130,9 +131,9 @@ public final class AnimationController {
 
 		pose.translate(p.offX * k * rem * side, p.offY * k * rem + arc, p.offZ * k * rem);
 		pose.translate(pivotX, pivotY, pivotZ);
-		pose.mulPose(Axis.YP.rotationDegrees(p.spinY * k * rem * side));
-		pose.mulPose(Axis.XP.rotationDegrees(p.spinX * k * rem));
-		pose.mulPose(Axis.ZP.rotationDegrees((p.spinZ * k * rem + wobble) * side));
+		pose.mulPose(new Matrix4f().rotation(Axis.YP.rotationDegrees(p.spinY * k * rem * side)));
+		pose.mulPose(new Matrix4f().rotation(Axis.XP.rotationDegrees(p.spinX * k * rem)));
+		pose.mulPose(new Matrix4f().rotation(Axis.ZP.rotationDegrees((p.spinZ * k * rem + wobble) * side)));
 		pose.scale(scale, scale, scale);
 		pose.translate(-pivotX, -pivotY, -pivotZ);
 	}
