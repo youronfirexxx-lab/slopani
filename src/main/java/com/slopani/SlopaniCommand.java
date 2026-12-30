@@ -3,7 +3,7 @@ package com.slopani;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.slopani.gui.SlopaniScreen;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.network.chat.Component;
 
@@ -12,27 +12,27 @@ public final class SlopaniCommand {
 	}
 
 	public static void register(CommandDispatcher<FabricClientCommandSource> d) {
-		d.register(ClientCommandManager.literal("slopani")
+		d.register(ClientCommands.literal("slopani")
 				.executes(ctx -> {
 					ScreenOpener.openLater(new SlopaniScreen());
 					return 1;
 				})
-				.then(ClientCommandManager.literal("toggle").executes(ctx -> {
+				.then(ClientCommands.literal("toggle").executes(ctx -> {
 					SlopaniConfig c = SlopaniConfig.INSTANCE;
 					c.enabled = !c.enabled;
 					SlopaniConfig.save();
 					ctx.getSource().sendFeedback(Component.literal("Slopani " + (c.enabled ? "enabled" : "disabled")));
 					return 1;
 				}))
-				.then(ClientCommandManager.literal("test").executes(ctx -> {
+				.then(ClientCommands.literal("test").executes(ctx -> {
 					AnimationController.trigger(0);
 					return 1;
 				}))
-				.then(ClientCommandManager.literal("list").executes(ctx -> {
+				.then(ClientCommands.literal("list").executes(ctx -> {
 					ctx.getSource().sendFeedback(Component.literal("Presets: " + String.join(", ", Presets.names())));
 					return 1;
 				}))
-				.then(ClientCommandManager.literal("status").executes(ctx -> {
+				.then(ClientCommands.literal("status").executes(ctx -> {
 					SlopaniConfig c = SlopaniConfig.INSTANCE;
 					String hook = AnimationController.hookHits > 0
 							? "hand render hook is working (" + AnimationController.hookHits + " calls)"
@@ -41,8 +41,8 @@ public final class SlopaniCommand {
 							"Slopani " + (c.enabled ? "on" : "off") + ", preset: " + c.preset + " - " + hook));
 					return 1;
 				}))
-				.then(ClientCommandManager.literal("preset")
-						.then(ClientCommandManager.argument("name", StringArgumentType.greedyString())
+				.then(ClientCommands.literal("preset")
+						.then(ClientCommands.argument("name", StringArgumentType.greedyString())
 								.suggests((ctx, b) -> {
 									for (String n : Presets.names()) b.suggest(n);
 									return b.buildFuture();
