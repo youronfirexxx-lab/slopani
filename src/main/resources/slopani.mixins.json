@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.slopani.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "HandRenderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

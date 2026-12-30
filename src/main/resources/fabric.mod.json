@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "slopani",
+  "version": "${version}",
+  "name": "Slopani",
+  "description": "Animates the item you pull out: spins, flips, throws, bounces and more. Tons of presets and options, all client-side.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.slopani.SlopaniClient"]
+  },
+  "mixins": ["slopani.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
